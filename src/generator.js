@@ -1,26 +1,24 @@
 import { randomBytes } from "crypto";
 import {
-  EntityType,
   ENTITY_PREFIX_MAP,
-  GenerateRefOptions,
   DEFAULT_LENGTH,
   MIN_LENGTH,
   MAX_LENGTH,
   BASE36_CHARS,
-} from "./types";
+} from "./types.js";
 
-function isEntityType(value: string): value is EntityType {
+function isEntityType(value) {
   return value in ENTITY_PREFIX_MAP;
 }
 
-function resolvePrefix(entityTypeOrPrefix: EntityType | string): string {
+function resolvePrefix(entityTypeOrPrefix) {
   if (isEntityType(entityTypeOrPrefix)) {
     return ENTITY_PREFIX_MAP[entityTypeOrPrefix];
   }
   return entityTypeOrPrefix.toUpperCase();
 }
 
-function generateBase36Id(length: number): string {
+function generateBase36Id(length) {
   const timestamp = Date.now();
   const randomBuffer = randomBytes(8);
   const randomBigInt = randomBuffer.readBigUInt64BE();
@@ -42,10 +40,7 @@ function generateBase36Id(length: number): string {
   return encoded.padStart(length, "0");
 }
 
-export function generateRef(
-  entityTypeOrPrefix: EntityType | string,
-  options?: GenerateRefOptions
-): string {
+export function generateRef(entityTypeOrPrefix, options) {
   const prefix = resolvePrefix(entityTypeOrPrefix);
   let length = options?.length ?? DEFAULT_LENGTH;
 

@@ -1,7 +1,38 @@
-// src/generator.ts
-import { randomBytes } from "crypto";
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// src/types.ts
+// src/index.js
+var index_exports = {};
+__export(index_exports, {
+  DEFAULT_LENGTH: () => DEFAULT_LENGTH,
+  ENTITY_PREFIX_MAP: () => ENTITY_PREFIX_MAP,
+  MAX_LENGTH: () => MAX_LENGTH,
+  MIN_LENGTH: () => MIN_LENGTH,
+  generateRef: () => generateRef,
+  isValidRef: () => isValidRef,
+  parseRef: () => parseRef
+});
+module.exports = __toCommonJS(index_exports);
+
+// src/generator.js
+var import_crypto = require("crypto");
+
+// src/types.js
 var ENTITY_PREFIX_MAP = {
   customer: "CUST",
   kitchen: "KCH",
@@ -21,7 +52,7 @@ var MIN_LENGTH = 6;
 var MAX_LENGTH = 12;
 var BASE36_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-// src/generator.ts
+// src/generator.js
 function isEntityType(value) {
   return value in ENTITY_PREFIX_MAP;
 }
@@ -33,7 +64,7 @@ function resolvePrefix(entityTypeOrPrefix) {
 }
 function generateBase36Id(length) {
   const timestamp = Date.now();
-  const randomBuffer = randomBytes(8);
+  const randomBuffer = (0, import_crypto.randomBytes)(8);
   const randomBigInt = randomBuffer.readBigUInt64BE();
   const combined = BigInt(timestamp) * BigInt(2 ** 32) + randomBigInt;
   let encoded = "";
@@ -51,7 +82,7 @@ function generateBase36Id(length) {
 }
 function generateRef(entityTypeOrPrefix, options) {
   const prefix = resolvePrefix(entityTypeOrPrefix);
-  let length = options?.length ?? DEFAULT_LENGTH;
+  let length = (options == null ? void 0 : options.length) ?? DEFAULT_LENGTH;
   if (length < MIN_LENGTH) {
     length = MIN_LENGTH;
   } else if (length > MAX_LENGTH) {
@@ -61,7 +92,7 @@ function generateRef(entityTypeOrPrefix, options) {
   return `${prefix}-${id}`;
 }
 
-// src/validator.ts
+// src/validator.js
 var BASE36_PATTERN = /^[0-9A-Z]+$/;
 function isValidRef(ref, prefix, length) {
   if (!ref || typeof ref !== "string") {
@@ -101,7 +132,8 @@ function parseRef(ref) {
   }
   return { prefix, id };
 }
-export {
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
   DEFAULT_LENGTH,
   ENTITY_PREFIX_MAP,
   MAX_LENGTH,
@@ -109,4 +141,4 @@ export {
   generateRef,
   isValidRef,
   parseRef
-};
+});

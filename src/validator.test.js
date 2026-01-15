@@ -1,5 +1,5 @@
-import { isValidRef, parseRef } from "./validator";
-import { generateRef } from "./generator";
+import { isValidRef, parseRef } from "./validator.js";
+import { generateRef } from "./generator.js";
 
 describe("isValidRef", () => {
   describe("valid references", () => {
@@ -29,8 +29,8 @@ describe("isValidRef", () => {
     });
 
     it("should reject null/undefined", () => {
-      expect(isValidRef(null as any)).toBe(false);
-      expect(isValidRef(undefined as any)).toBe(false);
+      expect(isValidRef(null)).toBe(false);
+      expect(isValidRef(undefined)).toBe(false);
     });
 
     it("should reject ref without hyphen", () => {
@@ -70,6 +70,6 @@ describe("parseRef", () => {
   it("should return null for invalid ref", () => {
     expect(parseRef("")).toBeNull();
     expect(parseRef("invalid")).toBeNull();
-    expect(parseRef(null as any)).toBeNull();
+    expect(parseRef(null)).toBeNull();
   });
 });

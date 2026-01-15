@@ -1,6 +1,6 @@
-import { generateRef } from "./generator";
-import { isValidRef } from "./validator";
-import { ENTITY_PREFIX_MAP, EntityType } from "./types";
+import { generateRef } from "./generator.js";
+import { isValidRef } from "./validator.js";
+import { ENTITY_PREFIX_MAP } from "./types.js";
 
 describe("generateRef", () => {
   describe("prefix handling", () => {
@@ -20,7 +20,7 @@ describe("generateRef", () => {
     });
 
     it("should map all entity types correctly", () => {
-      const entityTypes: EntityType[] = [
+      const entityTypes = [
         "customer",
         "kitchen",
         "order",
@@ -86,7 +86,7 @@ describe("generateRef", () => {
 
   describe("uniqueness", () => {
     it("should generate unique refs across 100k generations", () => {
-      const refs = new Set<string>();
+      const refs = new Set();
       const count = 100000;
 
       for (let i = 0; i < count; i++) {
@@ -97,7 +97,7 @@ describe("generateRef", () => {
     });
 
     it("should generate unique refs across different entity types", () => {
-      const refs = new Set<string>();
+      const refs = new Set();
       const count = 10000;
 
       for (let i = 0; i < count; i++) {

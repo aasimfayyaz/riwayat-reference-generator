@@ -1,8 +1,8 @@
-import { DEFAULT_LENGTH, MIN_LENGTH, MAX_LENGTH } from "./types";
+import { DEFAULT_LENGTH, MIN_LENGTH, MAX_LENGTH } from "./types.js";
 
 const BASE36_PATTERN = /^[0-9A-Z]+$/;
 
-export function isValidRef(ref: string, prefix?: string, length?: number): boolean {
+export function isValidRef(ref, prefix, length) {
   if (!ref || typeof ref !== "string") {
     return false;
   }
@@ -34,7 +34,7 @@ export function isValidRef(ref: string, prefix?: string, length?: number): boole
   return BASE36_PATTERN.test(id);
 }
 
-export function parseRef(ref: string): { prefix: string; id: string } | null {
+export function parseRef(ref) {
   if (!ref || typeof ref !== "string") {
     return null;
   }
